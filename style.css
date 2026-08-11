@@ -1,0 +1,532 @@
+/* =========================================
+   Variáveis e tema visual
+========================================= */
+:root {
+  --bg: #0A0B0D;
+  --panel: #14161A;
+  --panel-2: #1B1E23;
+  --line: #2B2E33;
+  --text: #E8E6DE;
+  --text-muted: #8B8F93;
+  --accent: #C1272D;
+  --accent-dim: #6B1A1D;
+  --gold: #C9A227;
+  --ok: #4FA37A;
+  --display: 'Rajdhani', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* =========================================
+   Reset e base da página
+========================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 1000px 500px at 50% 0%, rgba(193, 39, 45, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  padding: 40px 14px 60px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================
+   Efeito visual de scanlines
+========================================= */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanlines {
+    display: none;
+  }
+}
+
+/* =========================================
+   Estrutura principal
+========================================= */
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 22px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 2px 22px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 2px 22px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 22px no-repeat,
+    var(--panel);
+  animation: bootIn 700ms ease-out both;
+}
+
+@keyframes bootIn {
+  0% {
+    opacity: 0;
+    filter: brightness(2) blur(2px);
+  }
+  60% {
+    opacity: 1;
+    filter: brightness(1.1) blur(0);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    animation: none;
+  }
+}
+
+/* =========================================
+   Barra superior
+========================================= */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10.5px;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  margin-right: 6px;
+  box-shadow: 0 0 6px var(--ok);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* =========================================
+   Cabeçalho e apresentação
+========================================= */
+header.hero {
+  padding: 26px 24px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.callsign-label {
+  font-size: 10.5px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 34px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+  line-height: 1.05;
+}
+
+.name-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.class-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.class-chip {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--accent);
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(193, 39, 45, 0.18), transparent);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.stat {
+  background: var(--panel-2);
+  padding: 10px 12px;
+}
+
+.stat-label {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* =========================================
+   Estilo das seções temáticas
+========================================= */
+section {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.sec-tag {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.sec-tag::before {
+  content: '// ';
+  color: var(--accent);
+}
+
+.sec-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* =========================================
+   Conteúdo do briefing
+========================================= */
+.briefing-text {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text);
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-dim);
+}
+
+/* =========================================
+   Loadout e habilidades
+========================================= */
+.loadout-slot {
+  margin-bottom: 16px;
+}
+
+.loadout-slot:last-child {
+  margin-bottom: 0;
+}
+
+.slot-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.slot-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-item {
+  font-size: 11px;
+  padding: 4px 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+/* =========================================
+   Missões e projetos
+========================================= */
+.mission {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.mission:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mission-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text);
+  margin: 0;
+}
+
+.mission-status {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--ok);
+  border: 1px solid var(--ok);
+  padding: 2px 7px;
+}
+
+.mission-date {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.mission-obj {
+  margin: 0 0 10px;
+  padding-left: 0;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.mission-obj li {
+  margin-bottom: 4px;
+  padding-left: 18px;
+  position: relative;
+}
+
+.mission-obj li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--ok);
+}
+
+.mission-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mission-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.mission-links a {
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 16px;
+  border-bottom: 1px solid transparent;
+}
+
+.mission-links a:hover,
+.mission-links a:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
+/* =========================================
+   Arquivos e formação
+========================================= */
+.file-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: 12.5px;
+}
+
+.file-item:last-child {
+  border-bottom: none;
+}
+
+.file-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.file-title::before {
+  content: '✓ ';
+  color: var(--ok);
+}
+
+.file-sub {
+  color: var(--text-muted);
+  font-size: 11px;
+  padding-left: 15px;
+}
+
+/* =========================================
+   Rodapé e contato
+========================================= */
+footer.comms {
+  padding: 22px 24px 26px;
+  text-align: center;
+}
+
+.comms-status {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ok);
+  margin-bottom: 16px;
+}
+
+.comms-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.comm-btn {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 16px;
+}
+
+.comm-btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.comm-btn.primary:hover,
+.comm-btn.primary:focus-visible {
+  background: #9e1f24;
+}
+
+.comm-btn.ghost {
+  border: 1px solid var(--text-muted);
+  color: var(--text);
+}
+
+.comm-btn.ghost:hover,
+.comm-btn.ghost:focus-visible {
+  border-color: var(--text);
+  background: var(--panel-2);
+}
+
+.comms-contact {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.comms-contact a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.comms-contact a:hover,
+.comms-contact a:focus-visible {
+  color: var(--text);
+}
+
+/* =========================================
+   Acessibilidade e responsividade
+========================================= */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .name {
+    font-size: 26px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header.hero,
+  section,
+  footer.comms {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
